@@ -18,7 +18,7 @@ import {
 } from '@mui/material';
 
 import { SkillsUpdate } from '../../common/SkillsUpdate';
-import { Skill } from '../../types';
+import type { Skill, JobNewData } from '../../types';
 import { useJobsApi } from '../../common/JobsQueryProvider';
 import { fetchSkillsByUser } from '../../repository';
 
@@ -141,11 +141,13 @@ const CreateJobForm: React.FC<{ skillsData: Skill[] }> = ({ skillsData }): React
         jobURL,
         jobStatus,
         isInternship,
-        contactName,
-        contactEmail,
-        contactPhoneNumber,
-        contactCompany,
-      };
+        contact: {
+          name: contactName,
+          email: contactEmail,
+          phone: contactPhoneNumber,
+          company: contactCompany,
+        },
+      } as unknown as JobNewData;
       addJob(jobRecord);
     } else {
       if (jobTitle.length === 0) setTitleError(true);
